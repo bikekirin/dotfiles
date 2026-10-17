@@ -1,0 +1,108 @@
+# Cross-platform make
+brew "cmake"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# Open-source video transcoder available for Linux, Mac, and Windows
+brew "handbrake"
+# Mac App Store command-line interface
+brew "mas"
+# Small build system for use with gyp or CMake
+brew "ninja"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Command-line shell and scripting language
+brew "powershell", link: false
+# Python version management
+brew "pyenv"
+# Cross-platform application and UI framework
+brew "qt"
+# Cross-shell prompt for astronauts
+brew "starship"
+# Tool Command Language
+brew "tcl-tk"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
+# Application uninstaller
+cask "appcleaner"
+# Tool to flash OS images to SD cards & USB drives
+cask "balenaetcher"
+# Web browser focusing on privacy
+cask "brave-browser"
+# UI for creating Windows installer ISO from UUPDump
+cask "crystalfetch"
+# Write, edit, and chat about your code with AI
+cask "cursor"
+# Web browser
+cask "firefox"
+# Small and lightweight IDE
+cask "geany"
+# Open-source video transcoder
+cask "handbrake-app"
+# Find shortcuts for any installed application
+cask "keyclu"
+# Multi-platform web browser
+cask "microsoft-edge"
+# Finds large, unwanted files and deletes them
+cask "omnidisksweeper"
+# Web browser
+cask "pale-moon"
+cask "powershell"
+# Peer to peer Bitorrent client
+cask "qbittorrent"
+# Control your tools with a few keystrokes
+cask "raycast"
+# Web browser
+cask "safari-technology-preview"
+# Sound and audio controller
+cask "soundsource"
+# Messaging app with a focus on speed and security
+cask "telegram"
+# Virtual machines UI using QEMU
+cask "utm"
+# Open-source code editor
+cask "visual-studio-code"
+# Multimedia player
+cask "vlc"
+mas "ComicViewer", id: 1455702185
+mas "Music Transfer for iTunes", id: 1057051963
+mas "Notion Web Clipper", id: 1559269364
+mas "Numbers", id: 361304891
+mas "PixelFinder", id: 1512540355
+mas "RunCat", id: 1429033973
+mas "The Unarchiver", id: 425424353
+mas "TunesMechanic", id: 1259223205
+mas "uBlock Origin Lite", id: 6745342698
+mas "UpNote", id: 1398373917
+vscode "batisteo.vscode-django"
+vscode "davidanson.vscode-markdownlint"
+vscode "docker.docker"
+vscode "donjayamanne.githistory"
+vscode "donjayamanne.python-extension-pack"
+vscode "esbenp.prettier-vscode"
+vscode "google.geminicodeassist"
+vscode "ics.japanese-proofreading"
+vscode "magicstack.magicpython"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-ceintl.vscode-language-pack-ja"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-toolsai.jupyter"
+vscode "ms-toolsai.jupyter-keymap"
+vscode "ms-toolsai.jupyter-renderers"
+vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "ms-vscode-remote.remote-containers"
+vscode "ms-vscode-remote.remote-wsl"
+vscode "ms-vscode.powershell"
+vscode "shd101wyy.markdown-preview-enhanced"
+vscode "wholroyd.jinja"
+vscode "yzhang.markdown-all-in-one"
