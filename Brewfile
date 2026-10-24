@@ -52,6 +52,8 @@ cask "microsoft-edge"
 cask "omnidisksweeper"
 # Web browser
 cask "pale-moon"
+# PDF editor
+cask "pdfcraft"
 cask "powershell"
 # Peer to peer Bitorrent client
 cask "qbittorrent"
