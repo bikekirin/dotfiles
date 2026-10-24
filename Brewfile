@@ -6,6 +6,8 @@ brew "fzf"
 brew "handbrake"
 # Mac App Store command-line interface
 brew "mas"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
 # Small build system for use with gyp or CMake
 brew "ninja"
 # Swiss-army knife of markup format conversion
@@ -71,6 +73,8 @@ cask "utm"
 cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
+# GPU-accelerated cross-platform terminal emulator and multiplexer
+cask "wezterm@nightly"
 mas "ComicViewer", id: 1455702185
 mas "Music Transfer for iTunes", id: 1057051963
 mas "Notion Web Clipper", id: 1559269364
