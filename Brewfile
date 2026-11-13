@@ -1,5 +1,8 @@
+tap "thedavidweng/unsigned-tap"
 # Cross-platform make
 brew "cmake"
+# Fast and small graphical web browser
+brew "dillo"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # Open-source video transcoder available for Linux, Mac, and Windows
@@ -10,24 +13,34 @@ brew "mas"
 brew "neovim"
 # Small build system for use with gyp or CMake
 brew "ninja"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # Command-line shell and scripting language
 brew "powershell", link: false
 # Python version management
 brew "pyenv"
+# Static type checker for Python
+brew "pyright"
 # Cross-platform application and UI framework
 brew "qt"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Tool Command Language
 brew "tcl-tk"
+# Terminal multiplexer
+brew "tmux"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# GPU-accelerated terminal emulator
+cask "thedavidweng/unsigned-tap/alacritty", trusted: true
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
 # Application uninstaller
