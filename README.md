@@ -70,6 +70,69 @@ brew bundle
 
 ---
 
+## Neovim の設定・プラグイン管理 (lazy.nvim)
+
+Neovim のプラグインマネージャーには **lazy.nvim** を使用しています。
+設定ファイルは `~/.config/nvim/` に配置され、プラグインは `lua/plugins/` ディレクトリ配下にモジュール分割して管理しています。
+
+### ディレクトリ構成
+
+```text
+~/.config/nvim/
+├── init.lua                  # 基本設定・LSP設定・lazy.nvim の読み込み
+└── lua/
+    └── plugins/              # プラグイン設定モジュール（自動ロード）
+        ├── colorscheme.lua   # カラースキーム（tokyonight.nvim）
+        ├── neo-tree.lua      # ファイラー（neo-tree.nvim）
+        ├── copilot.lua       # AI補完・チャット（copilot.vim, CopilotChat.nvim）
+        ├── cmp.lua           # 自動補完エンジン（nvim-cmp）
+        └── lsp.lua           # LSPクライアント設定（nvim-lspconfig）
+```
+
+### モジュール分割の仕組み
+`init.lua` 内で `lazy.nvim` のインポート先として `plugins` を指定することで、`lua/plugins/` 配下の `.lua` ファイルが自動的に読み込まれます。
+
+```lua
+-- プラグイン設定（lua/plugins/ 配下のモジュールを自動ロード）
+require("lazy").setup({
+  { import = "plugins" },
+})
+```
+
+### 新しいプラグインの追加手順
+`~/.config/nvim/lua/plugins/` ディレクトリ内に新しい `.lua` ファイルを作成し、プラグインスペックを `return` します。
+
+#### 1. 単一のプラグインを追加する場合（例: `lua/plugins/telescope.lua`）
+```lua
+return {
+  "nvim-telescope/telescope.nvim",
+  tag = "0.1.8",
+  dependencies = { "nvim-lua/plenary.nvim" },
+  keys = {
+    { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "ファイル検索" },
+  },
+}
+```
+
+#### 2. 関連する複数のプラグインをまとめる場合（例: `lua/plugins/copilot.lua`）
+配列テーブル形式で記述することで、1つのファイルに複数のプラグインをまとめて管理できます。
+
+```lua
+return {
+  {
+    "github/copilot.vim",
+    lazy = false,
+  },
+  {
+    "CopilotC-Nvim/CopilotChat.nvim",
+    dependencies = { { "nvim-lua/plenary.nvim", branch = "master" } },
+    -- その他の設定...
+  },
+}
+```
+
+---
+
 ## 注意事項
 - `brew bundle dump --force` を実行すると、既存の [Brewfile](Brewfile) が上書きされます。
 - そのため、コミット前に `git status` で変更内容を確認するのがおすすめです。
