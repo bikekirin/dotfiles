@@ -68,6 +68,36 @@ brew bundle
 
 これで、保存されているアプリや開発ツールをまとめてインストールできます。
 
+### 5. 設定ファイル (.config) の同期
+設定ファイルを `~/.config` へシンボリックリンクで反映します。
+
+```zsh
+./sync.sh
+```
+
+既存の設定がある場合は自動的に `.backup_<日時>` として退避された上で、`~/dotfiles/.config` 内の各アプリ設定（`nvim`, `alacritty`, `wezterm`, `karabiner`, `geany` 等）が安全にリンクされます。
+
+---
+
+## 設定ファイルの同期 (.config)
+
+リポジトリ内の `.config/` ディレクトリで管理されている設定は、付属の `sync.sh` スクリプトで `~/.config/` と同期（シンボリックリンク）できます。
+
+```zsh
+# 同期を実行
+cd ~/dotfiles
+./sync.sh
+```
+
+### 管理対象
+- `alacritty`: ターミナル設定・テーマ
+- `geany`: エディタ・言語定義設定
+- `karabiner`: キーリマップ設定 (`karabiner.json`)
+- `nvim`: Neovim設定・lazy.nvim プラグイン構成
+- `wezterm`: ターミナル・キーバインド設定
+
+※ 認証情報（GitHub Copilotのトークン等）や作業履歴・ログ・バックアップファイルは `.gitignore` によりGit管理から除外されています。
+
 ---
 
 ## Neovim の設定・プラグイン管理 (lazy.nvim)

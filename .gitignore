@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# バックアップ・一時ファイル
+*~
+*.bak
+*.backup
+*.swp
+*.swo
+*.log
+
+# GitHub Copilot（認証情報・トークン）
+.config/github-copilot/
+
+# Karabiner（自動バックアップファイル）
+.config/karabiner/automatic_backups/
+
+# Geany（セッション情報・ソケットファイル）
+.config/geany/session.conf
+.config/geany/geany_socket*
+
+# Neovim（ログ・古いパッケージディレクトリ）
+.config/nvim/nvim.log
+.config/nvim/pack/
+
+# cagent
+.config/cagent/
+
+# Alacritty テーマ（git管理情報およびプレビュー画像）
+.config/alacritty/themes/.git/
+.config/alacritty/themes/images/
