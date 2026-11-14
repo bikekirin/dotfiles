@@ -1,12 +1,18 @@
 tap "thedavidweng/unsigned-tap"
 # Cross-platform make
 brew "cmake"
+# Get a file from an HTTP, HTTPS or FTP server
+brew "curl"
 # Fast and small graphical web browser
 brew "dillo"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# Distributed revision control system
+brew "git"
 # Open-source video transcoder available for Linux, Mac, and Windows
 brew "handbrake"
+# Utility for directing compilation
+brew "make"
 # Mac App Store command-line interface
 brew "mas"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -27,6 +33,8 @@ brew "pyenv"
 brew "pyright"
 # Cross-platform application and UI framework
 brew "qt"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Tool Command Language
@@ -49,6 +57,8 @@ cask "appcleaner"
 cask "balenaetcher"
 # Web browser focusing on privacy
 cask "brave-browser"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
 # UI for creating Windows installer ISO from UUPDump
 cask "crystalfetch"
 # Write, edit, and chat about your code with AI
