@@ -69,6 +69,8 @@ cask "firefox"
 cask "geany"
 # Open-source video transcoder
 cask "handbrake-app"
+# File archiver
+cask "keka"
 # Find shortcuts for any installed application
 cask "keyclu"
 # Multi-platform web browser
