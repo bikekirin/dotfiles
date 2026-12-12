@@ -53,20 +53,22 @@ cask "thedavidweng/unsigned-tap/alacritty", trusted: true
 cask "antigravity-cli"
 # Application uninstaller
 cask "appcleaner"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
 # Web browser focusing on privacy
 cask "brave-browser"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
+# Brings the power of Copilot coding agent directly to your terminal
+cask "copilot-cli"
 # UI for creating Windows installer ISO from UUPDump
 cask "crystalfetch"
-# Write, edit, and chat about your code with AI
-cask "cursor"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 # Web browser
 cask "firefox"
 # Small and lightweight IDE
 cask "geany"
+# Write, edit, and chat about your code with AI
+cask "grok-build-app"
 # Open-source video transcoder
 cask "handbrake-app"
 # File archiver
