@@ -5,10 +5,10 @@ brew "cmake"
 brew "curl"
 # Fast and small graphical web browser
 brew "dillo"
-# Command-line fuzzy finder written in Go
-brew "fzf"
 # Distributed revision control system
 brew "git"
+# GitHub command-line tool
+brew "gh"
 # Open-source video transcoder available for Linux, Mac, and Windows
 brew "handbrake"
 # Utility for directing compilation
@@ -27,26 +27,16 @@ brew "ollama"
 brew "pandoc"
 # Command-line shell and scripting language
 brew "powershell", link: false
-# Python version management
-brew "pyenv"
 # Static type checker for Python
 brew "pyright"
 # Cross-platform application and UI framework
 brew "qt"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# Cross-shell prompt for astronauts
-brew "starship"
 # Tool Command Language
 brew "tcl-tk"
 # Terminal multiplexer
 brew "tmux"
-# Shell extension to navigate your filesystem faster
-brew "zoxide"
-# Fish-like fast/unobtrusive autosuggestions for zsh
-brew "zsh-autosuggestions"
-# Fish shell like syntax highlighting for zsh
-brew "zsh-syntax-highlighting"
 # GPU-accelerated terminal emulator
 cask "thedavidweng/unsigned-tap/alacritty", trusted: true
 # Terminal interface for Antigravity agents
@@ -77,6 +67,8 @@ cask "keka"
 cask "keyclu"
 # Multi-platform web browser
 cask "microsoft-edge"
+# Keyboard customiser
+cask "karabiner-elements"
 # Finds large, unwanted files and deletes them
 cask "omnidisksweeper"
 # Web browser
