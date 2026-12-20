@@ -95,6 +95,13 @@ bash ./sync.sh
 ### 7. Karabiner-Elements の権限許可
 Karabiner-Elements は初回起動時に、システム設定でドライバ拡張と入力監視の許可が必要です。画面の案内に従って許可してください。
 
+### 8. macOS 本体設定の適用
+Dock、Finder、ダークモード、スクロールの向きなどの本体設定を適用します。
+```zsh
+bash ./macos.sh
+```
+電源まわり（`pmset`）は管理者権限が要るので、このスクリプトには入れていません。実機の値は AC 電源で displaysleep 10 分、disksleep 10 分、sleep 1 分、powernap 有効、womp 有効でした。必要なら `sudo pmset -c displaysleep 10 disksleep 10 sleep 1 powernap 1 womp 1` で再現できます。
+
 ---
 
 ## 設定ファイルの同期
