@@ -14,6 +14,7 @@
 - Homebrew がインストール済みであること
 - Git が使える状態であること
 - GitHub アカウントにログイン済みであること
+- App Store にサインイン済みであること（`mas` のアプリを入れるため）
 
 ## 日々の運用方法
 新しいアプリをインストールしたり、使わなくなったアプリをアンインストールしたときは、以下の手順で [Brewfile](Brewfile) を更新します。
@@ -55,9 +56,14 @@ git --version
 
 もし Git が未インストールの場合は、Apple のセットアップやインストール案内に従って準備してください。
 
-### 3. このリポジトリを取得
+### 3. Git の身元設定と GitHub 認証、このリポジトリの取得
+このリポジトリは private なので、先に認証を用意します。
 ```zsh
-git clone https://github.com/bikekirin/dotfiles.git ~/dotfiles
+git config --global user.name "bikekirin"
+git config --global user.email "自分のメールアドレス"
+brew install gh
+gh auth login
+gh repo clone bikekirin/dotfiles ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -68,25 +74,37 @@ brew bundle
 
 これで、保存されているアプリや開発ツールをまとめてインストールできます。
 
-### 5. 設定ファイル (.config) の同期
-設定ファイルを `~/.config` へシンボリックリンクで反映します。
+### 5. Oh My Zsh とプラグイン、tmux プラグインの準備
+`.zshrc` は Oh My Zsh を読み込むので、先に入れておきます。`--keep-zshrc` で既存の `.zshrc` は上書きされません。
+```zsh
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
+git clone https://github.com/MichaelAquilina/zsh-you-should-use.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/you-should-use
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+tmux のプラグイン（天気表示）は、tmux 起動後に prefix（`Ctrl+q`）→ `I` で入ります。
+
+### 6. 設定ファイルの同期
+ホーム直下の設定ファイル（`.zshrc`, `.zprofile`, `.tmux.conf`）と `.config` の各アプリ設定をシンボリックリンクで反映します。
 
 ```zsh
-./sync.sh
+bash ./sync.sh
 ```
 
-既存の設定がある場合は自動的に `.backup_<日時>` として退避された上で、`~/dotfiles/.config` 内の各アプリ設定（`nvim`, `alacritty`, `wezterm`, `karabiner`, `geany` 等）が安全にリンクされます。
+既存の設定がある場合は自動的に `.backup_<日時>` として退避された上で、安全にリンクされます。
+
+### 7. Karabiner-Elements の権限許可
+Karabiner-Elements は初回起動時に、システム設定でドライバ拡張と入力監視の許可が必要です。画面の案内に従って許可してください。
 
 ---
 
-## 設定ファイルの同期 (.config)
+## 設定ファイルの同期
 
-リポジトリ内の `.config/` ディレクトリで管理されている設定は、付属の `sync.sh` スクリプトで `~/.config/` と同期（シンボリックリンク）できます。
+ホーム直下の `.zshrc`、`.zprofile`、`.tmux.conf` と、リポジトリ内の `.config/` ディレクトリで管理されている設定は、付属の `sync.sh` スクリプトで同期（シンボリックリンク）できます。
 
 ```zsh
 # 同期を実行
 cd ~/dotfiles
-./sync.sh
+bash ./sync.sh
 ```
 
 ### 管理対象
@@ -164,7 +182,7 @@ return {
 ---
 
 ## 注意事項
-- `brew bundle dump --force` を実行すると、既存の [Brewfile](Brewfile) が上書きされます。
+- `brew bundle dump --force` を実行すると、既存の [Brewfile](Brewfile) が上書きされます。使っていないので外したもの（starship、zoxide、fzf、pyenv、zsh-autosuggestions、zsh-syntax-highlighting）も、Mac 本体に残っていると dump で戻ってくるので、先に `brew uninstall` しておいてください。
 - そのため、コミット前に `git status` で変更内容を確認するのがおすすめです。
 - もしローカル環境に不要な変更がある場合は、事前に確認してから更新してください。
 
